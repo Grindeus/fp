@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moka & Co. — Specialty Coffee</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="script" href="script.js">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo">Moka<span>&amp;</span>Co.</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">Story</a></li>
+    <li><a href="#specials">Specials</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <button class="nav-cta">Order Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <span class="hero-tag">Specialty Coffee · Est. 2015</span>
+    <h1 class="hero-title">
+      Every cup,<br>
+      <em>a small ritual.</em>
+    </h1>
+    <p class="hero-sub">Single-origin beans, slow-roasted in small batches. We believe great coffee deserves patience, precision, and a little obsession.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Origins</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4.8★</div>
+        <div class="stat-label">Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3.1k</div>
+        <div class="stat-label">Regulars</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">See the Menu</a>
+      <a href="#about" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="ring-deco"></div>
+    <div class="coffee-circle">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=85" alt="Latte art coffee" loading="eager">
+    </div>
+    <div class="badge-float one">
+      <span class="label">Today's Roast</span>
+      <strong>Ethiopia Yirgacheffe</strong>
+      <span style="font-size:.8rem;color:var(--muted)">Light · Floral · Citrus</span>
+    </div>
+    <div class="badge-float two">
+      <span class="label">Brew time</span>
+      <strong>4 min 🕐</strong>
+      <span style="font-size:.75rem;color:var(--muted)">Pour-over</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="menu-top reveal">
+    <div>
+      <p class="section-tag">What we brew</p>
+      <h2 class="section-title">Our Menu</h2>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-cat="all">All</button>
+      <button class="tab" data-cat="hot">Hot</button>
+      <button class="tab" data-cat="cold">Cold</button>
+      <button class="tab" data-cat="food">Food</button>
+    </div>
+  </div>
+
+  <div class="filter-bar reveal">
+    <span class="filter-label">Max price:</span>
+    <div class="slider-wrap">
+      <input type="range" class="range-slider" id="priceRange" min="3" max="12" value="12" step="0.5">
+    </div>
+    <span class="price-display" id="priceDisplay">up to €12</span>
+    <span class="filter-label" style="margin-left:auto">Sort</span>
+    <div class="tabs">
+      <button class="tab active" data-sort="default">Default</button>
+      <button class="tab" data-sort="price">Price ↑</button>
+    </div>
+    <div class="toggle-wrap" style="margin-left:1rem">
+      <span class="toggle-label">Dark</span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="darkToggle">
+        <span class="toggle-track"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+
+    <div class="menu-item visible" data-cat="hot" data-price="3.80">
+      <div class="item-img-wrap">
+        <img class="item-img" src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=500&q=80" alt="Espresso" loading="lazy">
+      </div>
+      <div class="item-body">
+        <div class="item-name">Espresso</div>
+        <div class="item-desc">Pure, intense, 25ml of concentrated perfection. Single or double.</div>
+        <div class="item-footer">
+          <span class="item-price">€3.80</span>
+          <span class="item-badge hot">☕ Hot</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-item visible" data-cat="hot" data-price="4.50">
+      <div class="item-img-wrap">
+        <img class="item-img" src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=500&q=80" alt="Cappuccino" loading="lazy">
+      </div>
+      <div class="item-body">
+        <div class="item-name">Cappuccino</div>
+        <div class="item-desc">Espresso, steamed milk, thick microfoam. Classic ratio, no shortcuts.</div>
+        <div class="item-footer">
+          <span class="item-price">€4.50</span>
+          <span class="item-badge hot">☕ Hot</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-item visible" data-cat="hot" data-price="5.20">
+      <div class="item-img-wrap">
+        <img class="item-img" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80" alt="Flat White" loading="lazy">
+      </div>
+      <div class="item-body">
+        <div class="item-name">Flat White</div>
+        <div class="item-desc">Double ristretto with velvety steamed milk. Small, strong, smooth.</div>
+        <div class="item-footer">
+          <span class="item-price">€5.20</span>
+          <span class="item-badge new">✨ Favourite</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-item visible" data-cat="cold" data-price="5.90">
+      <div class="item-img-wrap">
+        <img class="item-img" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80" alt="Cold Brew" loading="lazy">
+      </div>
+      <div class="item-body">
+        <div class="item-name">Cold Brew</div>
+        <div class="item-desc">Steeped 18 hours in cold water. Smooth, chocolatey, no bitterness.</div>
+        <div class="item-footer">
+          <span class="item-price">€5.90</span>
+          <span class="item-badge cold">🧊 Cold</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-item visible" data-cat="cold" data-price="6.40">
+      <div class="item-img-wrap">
+        <img class="item-img" src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=500&q=80" alt="Iced Latte" loading="lazy">
+      </div>
+      <div class="item-body">
+        <div class="item-name">Iced Latte</div>
+        <div class="item-desc">Espresso over ice with your choice of oat, almond, or whole milk.</div>
+        <div class="item-footer">
+          <span class="item-price">€6.40</span>
+          <span class="item-badge cold">🧊 Cold</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-item visible" data-cat="food" data-price="4.20">
+      <div class="item-img-wrap">
+        <img class="item-img" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&q=80" alt="Croissant" loading="lazy">
+      </div>
+      <div class="item-body">
+        <div class="item-name">Butter Croissant</div>
+        <div class="item-desc">Freshly baked every morning. 72 layers of French butter pastry.</div>
+        <div class="item-footer">
+          <span class="item-price">€4.20</span>
+          <span class="item-badge">🥐 Bakery</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-section">
+    <div class="about-img-wrap reveal">
+      <div class="about-img-main">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&q=85" alt="Coffee being poured" loading="lazy">
+      </div>
+      <div class="about-img-small">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400&q=80" alt="Coffee beans" loading="lazy">
+      </div>
+      <div class="origin-badge">
+        <strong>12+</strong>
+        <span>Origins sourced</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="section-tag">Our philosophy</p>
+      <h2 class="section-title">Good coffee<br>starts at origin.</h2>
+      <p class="section-sub">We travel to farms in Ethiopia, Colombia, and Guatemala. We taste, we negotiate, we pay above fair-trade rates — because the farmer's livelihood is in every cup.</p>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title">Source direct from farmers</div>
+            <div class="step-text">We visit farms, build relationships, and pay a premium for exceptional green coffee.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title">Small-batch roast weekly</div>
+            <div class="step-text">Roasted in 5kg batches every Tuesday so you always get peak freshness.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title">Brew with precision</div>
+            <div class="step-text">Every barista trained for 40 hours before serving a single cup to a guest.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS SLIDER -->
+<section id="specials" class="reviews-section">
+  <div style="text-align:center" class="reveal">
+    <p class="section-tag">Limited editions</p>
+    <h2 class="section-title" style="color:var(--bg)">Seasonal Specials</h2>
+  </div>
+  <div class="slider-outer reveal">
+    <div class="slider-track" id="sliderTrack">
+
+      <div class="slide">
+        <div class="slide-inner">
+          <div class="slide-img">
+            <img src="https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=600&q=80" alt="Pumpkin spice latte" loading="lazy">
+          </div>
+          <div>
+            <div class="slide-tag">Autumn Special</div>
+            <div class="slide-title">Pumpkin Spice Latte</div>
+            <div class="slide-desc">House-made pumpkin syrup, cinnamon, nutmeg, espresso, and oat milk foam. Available October only.</div>
+            <div class="slide-price">€6.90</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-inner">
+          <div class="slide-img">
+            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&q=80" alt="Matcha latte" loading="lazy">
+          </div>
+          <div>
+            <div class="slide-tag">Spring Special</div>
+            <div class="slide-title">Ceremonial Matcha</div>
+            <div class="slide-desc">Grade-A Japanese matcha whisked to order, steamed oat milk, hint of vanilla. Earthy and calm.</div>
+            <div class="slide-price">€6.50</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-inner">
+          <div class="slide-img">
+            <img src="https://images.unsplash.com/photo-1587080413959-06b859fb107d?w=600&q=80" alt="Espresso tonic" loading="lazy">
+          </div>
+          <div>
+            <div class="slide-tag">Summer Special</div>
+            <div class="slide-title">Espresso Tonic</div>
+            <div class="slide-desc">Double espresso poured over premium tonic water and ice. Refreshing, bitter-sweet, unexpected.</div>
+            <div class="slide-price">€5.80</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" id="prevBtn">←</button>
+      <div class="dots" id="dots"></div>
+      <button class="slider-btn" id="nextBtn">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section style="background:var(--bg)">
+  <div class="reveal" style="text-align:center;margin-bottom:3rem">
+    <p class="section-tag">Guest voices</p>
+    <h2 class="section-title">They keep coming back.</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card" style="background:var(--card);border-color:rgba(154,128,112,.2)">
+      <div class="review-stars" style="color:var(--amber)">★★★★★</div>
+      <p class="review-text" style="color:var(--dark)">"Best flat white in the city, full stop. The baristas actually care — they'll tell you about the origin of the bean while they're making it."</p>
+      <div class="review-author">
+        <div class="author-avatar" style="background:var(--amber)">👩</div>
+        <div>
+          <div class="author-name" style="color:var(--dark)">Lena K.</div>
+          <div class="author-meta">Regular · Vienna</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card" style="background:var(--card);border-color:rgba(154,128,112,.2)">
+      <div class="review-stars" style="color:var(--amber)">★★★★★</div>
+      <p class="review-text" style="color:var(--dark)">"I've tried cafés across Europe. Moka & Co. is where I stop looking. The cold brew alone is worth the trip."</p>
+      <div class="review-author">
+        <div class="author-avatar" style="background:var(--brown)">👨</div>
+        <div>
+          <div class="author-name" style="color:var(--dark)">Tom B.</div>
+          <div class="author-meta">Coffee writer · Berlin</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card" style="background:var(--card);border-color:rgba(154,128,112,.2)">
+      <div class="review-stars" style="color:var(--amber)">★★★★☆</div>
+      <p class="review-text" style="color:var(--dark)">"The butter croissant and a flat white on Saturday morning is my version of a perfect weekend. Don't change a thing."</p>
+      <div class="review-author">
+        <div class="author-avatar" style="background:var(--warm)">🧑</div>
+        <div>
+          <div class="author-name" style="color:var(--dark)">Marta S.</div>
+          <div class="author-meta">Architect · Prague</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--light)">
+  <div style="text-align:center" class="reveal">
+    <p class="section-tag">Questions</p>
+    <h2 class="section-title">Good to know.</h2>
+  </div>
+  <div class="faq-inner reveal">
+    <div class="faq-item">
+      <button class="faq-q">Do you offer decaf options? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Yes — we use a Swiss Water Process decaf that's genuinely delicious. Available as espresso, cappuccino, or latte.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What plant milks do you use? <span class="faq-icon">+</span></button>
+      <div class="faq-a">We stock oat (Oatly Barista), almond, and soy. Oat milk is our recommendation for espresso drinks — it steams beautifully.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Can I buy your beans to take home? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Absolutely. We sell 250g bags of every current origin on the counter. We'll grind them to your brew method on the spot.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Do you have Wi-Fi and laptop-friendly seating? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Yes, with one gentle house rule: during peak hours (8–10am, 12–1pm) we ask laptop users to sit at the long bar so tables stay free for groups.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Do you do coffee subscriptions? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Yes! Monthly subscription delivers 250g of our current single-origin to your door. €18/month, cancel anytime, always fresh-roasted that week.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Moka<span>&amp;</span>Co.</div>
+      <p class="footer-desc">Specialty coffee roasted with care, brewed with precision. Ul. Kávová 7, Bratislava.</p>
+    </div>
+    <div>
+      <p class="footer-h">Menu</p>
+      <ul class="footer-list">
+        <li><a href="#">Hot Drinks</a></li>
+        <li><a href="#">Cold Drinks</a></li>
+        <li><a href="#">Seasonal</a></li>
+        <li><a href="#">Food</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-h">Hours</p>
+      <ul class="footer-list">
+        <li><a href="#">Mon–Fri 7–19:00</a></li>
+        <li><a href="#">Sat 8–20:00</a></li>
+        <li><a href="#">Sun 9–18:00</a></li>
+        <li><a href="#">Order online</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-h">Contact</p>
+      <ul class="footer-list">
+        <li><a href="#">+421 900 111 222</a></li>
+        <li><a href="#">hello@mokaandco.sk</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Google Maps</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 Moka & Co. All rights reserved.</span>
+    <span class="footer-copy">Made with ☕ in Bratislava</span>
+  </div>
+</footer>
+
+
+</body>
+</html>

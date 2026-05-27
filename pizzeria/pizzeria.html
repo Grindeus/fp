@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forno Rosso — Artisan Pizza</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="script" href="script.js">
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="logo">Forno<span>Rosso</span></div>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <button class="nav-cta">Book a Table</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <span class="hero-tag">Naples · Since 1987</span>
+      <h1 class="hero-title">
+        Crafted with<br>
+        <em>fire &amp; soul.</em>
+      </h1>
+      <p class="hero-sub">Wood-fired artisan pizza made the old way — slow dough, fresh ingredients, and a stone oven
+        that's been burning for three decades.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">Explore Menu</a>
+        <a href="#about" class="btn-ghost">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="pizza-card-main">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&q=85" alt="Artisan pizza"
+          loading="eager">
+      </div>
+      <div class="badge-float one">
+        <span class="label">Today's Special</span>
+        <strong>Tartufo</strong>
+        <span>€14.90</span>
+      </div>
+      <div class="badge-float two">
+        <span class="label">Rating</span>
+        <strong>4.9 ⭐</strong>
+        <span>2.4k reviews</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="menu-section">
+    <div class="menu-header reveal">
+      <div>
+        <p class="section-tag">What we offer</p>
+        <h2 class="section-title">Our Menu</h2>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-cat="all">All</button>
+        <button class="tab" data-cat="classic">Classic</button>
+        <button class="tab" data-cat="special">Special</button>
+        <button class="tab" data-cat="vegan">Vegan</button>
+      </div>
+    </div>
+
+    <div class="filter-bar reveal">
+      <span class="filter-label">Max price: </span>
+      <div class="slider-wrap">
+        <input type="range" class="range-slider" id="priceRange" min="8" max="25" value="25" step="1">
+      </div>
+      <span class="price-display" id="priceDisplay">up to €25</span>
+      <span class="filter-label" style="margin-left:auto;">Sort by</span>
+      <div class="tabs">
+        <button class="tab active" data-sort="default">Default</button>
+        <button class="tab" data-sort="price">Price ↑</button>
+      </div>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      <div class="menu-item visible" data-cat="classic" data-price="11.90">
+        <div class="item-img-wrap"><img class="item-img"
+            src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=500&q=80" alt="Margherita pizza"
+            loading="lazy"></div>
+        <div class="item-name">Margherita</div>
+        <div class="item-desc">San Marzano tomato, fior di latte, fresh basil, extra-virgin olive oil.</div>
+        <div class="item-footer">
+          <span class="item-price">€11.90</span>
+          <span class="item-badge">Classic</span>
+        </div>
+      </div>
+      <div class="menu-item visible" data-cat="classic" data-price="13.50">
+        <div class="item-img-wrap"><img class="item-img"
+            src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=500&q=80" alt="Diavola pizza"
+            loading="lazy"></div>
+        <div class="item-name">Diavola</div>
+        <div class="item-desc">Spicy salami, tomato, mozzarella, chilli flakes, drizzled with honey.</div>
+        <div class="item-footer">
+          <span class="item-price">€13.50</span>
+          <span class="item-badge hot">🌶 Hot</span>
+        </div>
+      </div>
+      <div class="menu-item visible" data-cat="special" data-price="16.90">
+        <div class="item-img-wrap"><img class="item-img"
+            src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=500&q=80" alt="Truffle mushroom pizza"
+            loading="lazy"></div>
+        <div class="item-name">Tartufo Nero</div>
+        <div class="item-desc">Black truffle cream, wild mushrooms, fontina, crispy rosemary.</div>
+        <div class="item-footer">
+          <span class="item-price">€16.90</span>
+          <span class="item-badge new">✨ Chef's Pick</span>
+        </div>
+      </div>
+      <div class="menu-item visible" data-cat="special" data-price="18.50">
+        <div class="item-img-wrap"><img class="item-img"
+            src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&q=80" alt="Seafood pizza"
+            loading="lazy"></div>
+        <div class="item-name">Mare e Monti</div>
+        <div class="item-desc">Prawns, clams, porcini mushrooms, garlic butter, cherry tomato.</div>
+        <div class="item-footer">
+          <span class="item-price">€18.50</span>
+          <span class="item-badge new">New</span>
+        </div>
+      </div>
+      <div class="menu-item visible" data-cat="vegan" data-price="12.90">
+        <div class="item-img-wrap"><img class="item-img"
+            src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=500&q=80" alt="Vegan veggie pizza"
+            loading="lazy"></div>
+        <div class="item-name">Verde</div>
+        <div class="item-desc">Zucchini, spinach pesto, roasted peppers, kalamata olives, vegan mozzarella.</div>
+        <div class="item-footer">
+          <span class="item-price">€12.90</span>
+          <span class="item-badge">🌱 Vegan</span>
+        </div>
+      </div>
+      <div class="menu-item visible" data-cat="vegan" data-price="14.20">
+        <div class="item-img-wrap"><img class="item-img"
+            src="https://images.unsplash.com/photo-1506354666786-959d6d497f1a?w=500&q=80" alt="Caramelised onion pizza"
+            loading="lazy"></div>
+        <div class="item-name">Cipolla d'Oro</div>
+        <div class="item-desc">Caramelised onion, sun-dried tomato, rocket, cashew cream, balsamic glaze.</div>
+        <div class="item-footer">
+          <span class="item-price">€14.20</span>
+          <span class="item-badge">🌱 Vegan</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-section">
+      <div class="about-visual reveal">
+        <div class="about-img-mock">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700&q=85" alt="Wood-fired pizza oven"
+            loading="lazy">
+        </div>
+        <div class="stat-pill">
+          <strong>36+</strong>
+          <span>Years of craft</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="section-tag">Our story</p>
+        <h2 class="section-title">Pizza is a craft,<br>not a formula.</h2>
+        <p class="section-sub">We started in a tiny Naples trattoria with a single oven and a grandmother's recipe.
+          Today the oven is bigger, the menu is longer — the obsession is the same.</p>
+        <div class="values">
+          <div class="value-row">
+            <div class="value-icon">🌾</div>
+            <div>
+              <div class="value-title">72-hour cold fermentation</div>
+              <div class="value-text">Our dough rests longer than most pizzerias have been open. Time is the secret
+                ingredient.</div>
+            </div>
+          </div>
+          <div class="value-row">
+            <div class="value-icon">🪵</div>
+            <div>
+              <div class="value-title">Oak-fired stone oven, 485 °C</div>
+              <div class="value-text">The same oak-burning oven since 1987. It takes three hours to heat and we never
+                let it cool.</div>
+            </div>
+          </div>
+          <div class="value-row">
+            <div class="value-icon">🤝</div>
+            <div>
+              <div class="value-title">Local producers only</div>
+              <div class="value-text">Every ingredient is sourced from farms within 100 km. We know every farmer by
+                name.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="reviews" class="testimonials-section">
+    <div style="text-align:center;">
+      <p class="section-tag">What guests say</p>
+      <h2 class="section-title reveal" style="color:var(--cream)">People keep coming back.</h2>
+      <p class="section-sub reveal" style="margin: 0 auto;">Don't take our word for it.</p>
+    </div>
+
+    <div class="slider-outer reveal">
+      <div class="slider-track" id="sliderTrack">
+        <div class="slide">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="quote-text">"The Tartufo Nero changed my relationship with pizza. I've been to Naples twice just
+              to compare — Forno Rosso wins every time."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar">👩</div>
+              <div>
+                <div class="reviewer-name">Sofia M.</div>
+                <div class="reviewer-meta">Regular guest · Milan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="quote-text">"I ordered the Diavola as a challenge. My partner ordered it as a obsession. We now
+              have a standing Friday booking."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar">👨</div>
+              <div>
+                <div class="reviewer-name">Marco V.</div>
+                <div class="reviewer-meta">Food blogger · Rome</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="quote-text">"As a vegan I expected to pick the least-bad option. The Verde and Cipolla d'Oro are
+              genuinely the best things on the menu."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar">🧑</div>
+              <div>
+                <div class="reviewer-name">Alex R.</div>
+                <div class="reviewer-meta">First-time guest · Berlin</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-controls">
+        <button class="slider-btn" id="prevBtn">←</button>
+        <div class="dots" id="dots"></div>
+        <button class="slider-btn" id="nextBtn">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:var(--white)">
+    <div class="faq-section">
+      <div style="text-align:center;" class="reveal">
+        <p class="section-tag">Got questions?</p>
+        <h2 class="section-title">We have answers.</h2>
+      </div>
+
+      <div class="theme-toggle-bar reveal" style="margin-top:2rem; justify-content:center;">
+        <span class="toggle-label">Light mode</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="darkToggle">
+          <span class="toggle-track"></span>
+        </label>
+        <span class="toggle-label">Dark mode</span>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-question">Do you take walk-ins? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">Yes! We keep 30% of our tables for walk-ins every evening. Weekends fill up fast
+            though — booking ahead is always a good idea.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I customise my pizza? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">Absolutely. Any pizza can be made gluten-free on request (€2 supplement). We can
+            remove or swap most ingredients — just tell your server.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How long does delivery take? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">We deliver within a 5 km radius. Average time is 28 minutes. We bake to order, so it's
+            always fresh — never sitting under a lamp.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is your dough really 72 hours? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">Every single batch. We start the dough three days before it hits your plate. Longer
+            fermentation means a lighter, more digestible crust and a complexity of flavour you simply can't rush.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Do you have options for kids? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">Yes — a half-size Margherita at €6.90, and a half-size Diavola (without the chilli) at
+            €7.50. Kids eat free on Sunday lunches when accompanied by two adults.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Forno<span>Rosso</span></div>
+        <p class="footer-tagline">Wood-fired artisan pizza, made the old way. Via Roma 14, Naples.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Menu</p>
+        <ul class="footer-links">
+          <li><a href="#">Classic Pizzas</a></li>
+          <li><a href="#">Specials</a></li>
+          <li><a href="#">Vegan</a></li>
+          <li><a href="#">Drinks</a></li>
+          <li><a href="#">Desserts</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Visit</p>
+        <ul class="footer-links">
+          <li><a href="#">Mon–Thu 12–22:00</a></li>
+          <li><a href="#">Fri–Sat 12–23:00</a></li>
+          <li><a href="#">Sunday 12–21:00</a></li>
+          <li><a href="#">Book a table</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Contact</p>
+        <ul class="footer-links">
+          <li><a href="#">+39 081 000 1987</a></li>
+          <li><a href="#">hello@fornorosso.it</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">TripAdvisor</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2024 Forno Rosso. All rights reserved.</span>
+      <span class="footer-copy">Made with 🔥 in Naples</span>
+    </div>
+  </footer>
+</body>
+
+</html>
